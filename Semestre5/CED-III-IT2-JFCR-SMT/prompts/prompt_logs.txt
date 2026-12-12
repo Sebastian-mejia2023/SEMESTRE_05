@@ -1,0 +1,407 @@
+PROMPT LOGS
+Integrative Task 2 - Computing and Discrete Structures III (ICESI)
+
+Project: Sentiment analysis (positive vs. negative) on GoEmotions using Dense, RNN, LSTM and DistilBERT models
+Team: Juan Felipe Castro Reyes, Sebastián Mejía Trujillo
+
+This file records the guiding questions the team worked through about the code, notebooks and logs of the project without the use of generative AI. Generative AI (Claude, by Anthropic) was used only to give this document its format and academic wording. The interactions in which generative AI was used are recorded separately in AIGen_Interactions.md.
+
+================================================================================
+Prompt 01 - evaluate.py: Handling zero division in precision and F1
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Por qué pongo zero_division=0 en precision_score y f1_score, y cómo evito que ocultar una división por cero esconda un modelo que colapsa a predecir una sola clase?
+
+================================================================================
+Prompt 02 - evaluate.py: Rounding metrics to 4 decimals
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Por qué redondeo a 4 decimales al guardar en JSON, y qué diferencia hay entre comparar las métricas redondeadas en disco y los valores de punto flotante en memoria?
+
+================================================================================
+Prompt 03 - evaluate.py: Label order in the confusion matrix
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Qué pasa si confusion(y_true, y_pred) recibe etiquetas fuera de [0, 1] o en otro orden, y cómo me aseguro de que nunca se intercambien filas y columnas por error?
+
+================================================================================
+Prompt 04 - evaluate.py: Robust loading of metric files
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Cómo evito que load_metrics() lea archivos .json corruptos, incompletos o con nombres ambiguos dentro de outputs/metrics?
+
+================================================================================
+Prompt 05 - evaluate.py: Why Cohen's kappa is included
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Por qué evaluate(y_true, y_pred) incluye cohen_kappa_score junto con accuracy, precision, recall y F1, y qué aporta kappa frente a la accuracy cuando hay desbalance o sesgo en las predicciones?
+
+================================================================================
+Prompt 06 - evaluate.py: zero_division with a collapsed model
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Qué efecto tiene poner zero_division=0 en precision_score y recall_score cuando un modelo colapsa hacia una sola clase en un lote o conjunto de evaluación pequeño?
+
+================================================================================
+Prompt 07 - evaluate.py: Fixed labels and JSON rounding
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Por qué confusion(y_true, y_pred) fija explícitamente labels=[0, 1], y por qué se redondean los valores a 4 decimales en save_metrics al serializar a JSON?
+
+================================================================================
+Prompt 08 - evaluate.py: Risks of load_metrics key construction
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: src/evaluate.py
+
+Prompt:
+¿Qué riesgos o limitaciones tiene load_metrics(out_dir="outputs/metrics") al ordenar los archivos alfabéticamente y quitar los últimos 5 caracteres (file[:-5]) para construir las llaves del diccionario?
+
+================================================================================
+Prompt 09 - models.py: mask_zero in Keras embeddings
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Por qué pongo mask_zero=True en las capas Embedding de Keras, y qué diferencia técnica hace al calcular el promedio en GlobalAveragePooling1D o los estados ocultos en SimpleRNN y LSTM?
+
+================================================================================
+Prompt 10 - models.py: Seeding and reproducibility
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Por qué se llama tf.keras.utils.set_random_seed(seed) antes de construir el modelo, y garantiza reproducibilidad total en CPU y GPU al reentrenar en distintas ejecuciones?
+
+================================================================================
+Prompt 11 - models.py: Limits of SEQUENCE_LENGTH = 20
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Qué limitación práctica impone fijar SEQUENCE_LENGTH = 20 en los comentarios largos, y cómo afectaría la métrica si un texto tiene 50 tokens útiles?
+
+================================================================================
+Prompt 12 - models.py: Order-insensitive vs. sequential models
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Qué implicaciones teóricas y computacionales tiene comparar un modelo insensible al orden (Dense sobre embeddings promediados) con modelos secuenciales (RNN y LSTM) en datasets pequeños?
+
+================================================================================
+Prompt 13 - models.py: Vectorizer fitted on train only
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Por qué build_vectorizer ajusta la capa TextVectorization solo con train_texts y usa standardize=None, si los textos ya pasaron por clean_text?
+
+================================================================================
+Prompt 14 - models.py: Default hidden units per model
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Por qué el hidden_units por defecto en build_rnn y build_lstm es 32 en models_2.py (mientras que en build_dense es 16), y qué implica esa diferencia en el número de parámetros entrenables?
+
+================================================================================
+Prompt 15 - models.py: Masked vs. unmasked average pooling
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Qué pasa en build_dense cuando GlobalAveragePooling1D promedia embeddings de longitud SEQUENCE_LENGTH=20 con mask_zero=True, comparado con promediar sin máscara de ceros?
+
+================================================================================
+Prompt 16 - models.py: BUILDERS dictionary design
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/models.py
+
+Prompt:
+¿Qué ventajas de diseño ofrece exponer el diccionario BUILDERS = {"dense": build_dense, "rnn": build_rnn, "lstm": build_lstm} para desacoplar la experimentación y recorrer distintas arquitecturas?
+
+================================================================================
+Prompt 17 - preprocessing.py: Removing contradictory and duplicate texts
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/preprocessing.py
+
+Prompt:
+¿Por qué build_dataset filtra los textos contradictorios (n_sentiments > 1) y elimina duplicados por la llave normalizada antes de muestrear n_per_class=500 por clase?
+
+================================================================================
+Prompt 18 - preprocessing.py: Contractions and negation stopwords
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/preprocessing.py
+
+Prompt:
+¿Por qué clean_text expande contracciones como can't a can not, won't a will not y n't a  not, y además excluye NEGATIONS = {"no", "nor", "not", "never"} de STOPWORDS?
+
+================================================================================
+Prompt 19 - preprocessing.py: Information lost in text cleaning
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/preprocessing.py
+
+Prompt:
+¿Qué información se pierde al reemplazar [NAME] y [RELIGION] por espacios y aplicar re.sub(r"[^a-z\s]", " ", text), y cómo podría afectar el análisis de sentimiento?
+
+================================================================================
+Prompt 20 - preprocessing.py: Stratified train/test split
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/preprocessing.py
+
+Prompt:
+¿Por qué split_dataset aplica stratify=df["label"] con test_size=0.2 sobre el dataset balanceado de 1000 muestras, y qué garantiza esa estratificación en train.csv y test.csv?
+
+================================================================================
+Prompt 21 - train.py: Stratified validation split
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/train.py
+
+Prompt:
+¿Por qué make_validation_split toma un val_size=0.1 estratificado sobre X e y de entrenamiento, dejando 720 muestras para entrenar y 80 para validación?
+
+================================================================================
+Prompt 22 - train.py: EarlyStopping configuration
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/train.py
+
+Prompt:
+¿Por qué train_model usa EarlyStopping(monitor="val_loss", patience=patience, restore_best_weights=True) con verbose=0, y qué pasaría si se omitiera restore_best_weights=True?
+
+================================================================================
+Prompt 23 - train.py: Measuring training time
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/train.py
+
+Prompt:
+¿Qué mide exactamente el tiempo que devuelve train_model (time.time() - start), y qué factores del entorno pueden distorsionar esa medición entre distintas ejecuciones?
+
+================================================================================
+Prompt 24 - train.py: Flattening predictions and fixed threshold
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: src/train.py
+
+Prompt:
+¿Por qué predict_labels aplana la salida de model.predict(X, verbose=0) con .ravel() y aplica un umbral fijo threshold=0.5, y cuándo valdría la pena ajustar ese umbral?
+
+================================================================================
+Prompt 25 - 03_dense_rnn_lstm.ipynb: Dense model overfitting
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: notebooks/03_dense_rnn_lstm.ipynb
+
+Prompt:
+¿Por qué el modelo Dense llega a 99.4% de accuracy en entrenamiento frente a 73.8% en validación, y cómo confirma esto un overfitting temprano?
+
+================================================================================
+Prompt 26 - 03_dense_rnn_lstm.ipynb: Early stopping in recurrent models
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: notebooks/03_dense_rnn_lstm.ipynb
+
+Prompt:
+¿Por qué los modelos recurrentes (RNN y LSTM) detienen el entrenamiento temprano en la época 2 o 3, y qué indica esto sobre memorización frente a generalización en datasets pequeños?
+
+================================================================================
+Prompt 27 - 03_dense_rnn_lstm.ipynb: DistilBERT vs. models trained from scratch
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: notebooks/03_dense_rnn_lstm.ipynb
+
+Prompt:
+¿Por qué DistilBERT logra un kappa de 0.73 y métricas balanceadas (precision 0.869, recall 0.86), superando por ~12 puntos a las redes entrenadas desde cero?
+
+================================================================================
+Prompt 28 - 03_dense_rnn_lstm.ipynb: Seed variation and significance
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: notebooks/03_dense_rnn_lstm.ipynb
+
+Prompt:
+¿Cómo muestra la variación entre semillas (42, 7, 123) que la diferencia entre Dense (kappa = 0.483 ± 0.029) y LSTM (kappa = 0.450 ± 0.066) no es estadísticamente significativa en este test de 200 muestras?
+
+================================================================================
+Prompt 29 - 04_transformer_extension.ipynb: Raw text and subword tokenizer for DistilBERT
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: notebooks/04_transformer_extension.ipynb
+
+Prompt:
+¿Por qué DistilBERT recibe la columna de texto original (con stopwords y puntuación) y su propio tokenizador de subpalabras (distilbert-base-uncased) con max_length=64, en vez de la columna limpia y el vocabulario de los modelos entrenados desde cero?
+
+================================================================================
+Prompt 30 - 04_transformer_extension.ipynb: Fine-tuning hyperparameters
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: notebooks/04_transformer_extension.ipynb
+
+Prompt:
+¿Por qué el fine-tuning se configura con learning_rate=2e-5, weight_decay=0.01, num_train_epochs=3 y per_device_train_batch_size=16, y qué riesgos tiene usar un learning rate más alto en un Transformer preentrenado?
+
+================================================================================
+Prompt 31 - 04_transformer_extension.ipynb: Checkpoint loading warnings
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: notebooks/04_transformer_extension.ipynb
+
+Prompt:
+¿Qué significan los mensajes de DistilBertForSequenceClassification sobre las capas vocab_* marcadas como UNEXPECTED y las capas pre_classifier / classifier marcadas como MISSING al cargar el checkpoint?
+
+================================================================================
+Prompt 32 - 04_transformer_extension.ipynb: Final test results and single-run limits
+================================================================================
+Date: 2026-11-21
+Author: Sebastián Mejía Trujillo
+File: notebooks/04_transformer_extension.ipynb
+
+Prompt:
+¿Por qué la evaluación final en test_ds (200 muestras) da accuracy = 0.865, kappa = 0.730 y una matriz de confusión [[87, 13], [14, 86]], y qué limitaciones tiene reportar una sola ejecución con SEED = 42?
+
+================================================================================
+Prompt 33 - experiment_notes.md: Reporting standard deviation across seeds
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/experiment_notes.md
+
+Prompt:
+¿Qué ventajas metodológicas tiene registrar la desviación estándar entre varias semillas, en vez de reportar solo el resultado de una ejecución con seed=42?
+
+================================================================================
+Prompt 34 - experiment_notes.md: Selected hyperparameters for LSTM and RNN
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/experiment_notes.md
+
+Prompt:
+¿Por qué el ajuste de hiperparámetros seleccionó 64 unidades ocultas y batch size 32 para la LSTM, pero 16 unidades y batch size 16 para la RNN?
+
+================================================================================
+Prompt 35 - experiment_notes.md: Reduced positive-class bias in LSTM
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/experiment_notes.md
+
+Prompt:
+¿Por qué disminuyó en la versión ajustada de la LSTM el sesgo hacia la clase positiva que se veía en los primeros entrenamientos, y qué lo causó?
+
+================================================================================
+Prompt 36 - experiment_notes.md: Separating attention from pretraining
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/experiment_notes.md
+
+Prompt:
+¿Qué experimento adicional se necesita para separar el impacto del mecanismo de atención de DistilBERT de la transferencia de conocimiento que obtiene de su preentrenamiento masivo?
+
+================================================================================
+Prompt 37 - training_logs.txt: Structure of grid-search logs
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/training_logs.txt
+
+Prompt:
+¿Cómo se estructuran y se guardan los registros de los hiperparámetros probados (hidden_units, batch_size, val_accuracy, val_loss) para que el grid search sea auditable?
+
+================================================================================
+Prompt 38 - training_logs.txt: Tie-breaking criterion
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/training_logs.txt
+
+Prompt:
+¿Qué criterio de desempate se usó cuando dos configuraciones distintas del grid search alcanzaron la misma accuracy de validación?
+
+================================================================================
+Prompt 39 - training_logs.txt: Effect of batch size
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/training_logs.txt
+
+Prompt:
+¿Cómo afectó variar el batch size (16 vs. 32) el tiempo total de procesamiento por época y la estabilidad del gradiente en los tres modelos?
+
+================================================================================
+Prompt 40 - training_logs.txt: Automating log parsing
+================================================================================
+Date: 2026-11-21
+Author: Juan Felipe Castro Reyes
+File: logs/training_logs.txt
+
+Prompt:
+¿Cómo se puede automatizar la lectura de training_logs.txt dentro del pipeline para seleccionar y exportar la mejor arquitectura automáticamente, sin intervención manual?

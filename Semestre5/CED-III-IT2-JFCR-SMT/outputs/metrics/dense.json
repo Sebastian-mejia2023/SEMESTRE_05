@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.745,
+  "precision": 0.696,
+  "recall": 0.87,
+  "f1": 0.7733,
+  "kappa": 0.49
+}

@@ -1,0 +1,40 @@
+{
+  "head": "1 output unit + sigmoid, BCEWithLogitsLoss",
+  "seeds": {
+    "42": {
+      "accuracy": 0.87,
+      "precision": 0.87,
+      "recall": 0.87,
+      "f1": 0.87,
+      "kappa": 0.74
+    },
+    "7": {
+      "accuracy": 0.84,
+      "precision": 0.8778,
+      "recall": 0.79,
+      "f1": 0.8316,
+      "kappa": 0.68
+    },
+    "123": {
+      "accuracy": 0.865,
+      "precision": 0.8687,
+      "recall": 0.86,
+      "f1": 0.8643,
+      "kappa": 0.73
+    }
+  },
+  "mean": {
+    "accuracy": 0.8583,
+    "precision": 0.8722,
+    "recall": 0.84,
+    "f1": 0.8553,
+    "kappa": 0.7167
+  },
+  "std": {
+    "accuracy": 0.0161,
+    "precision": 0.0049,
+    "recall": 0.0436,
+    "f1": 0.0207,
+    "kappa": 0.0321
+  }
+}

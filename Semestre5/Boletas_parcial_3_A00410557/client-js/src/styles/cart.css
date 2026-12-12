@@ -1,0 +1,124 @@
+/* estilos del carrito de sillas retenidas */
+
+/* encabezado del carrito */
+.cart__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.cart__heading h2 {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+
+/* contador de sillas */
+.cart__count {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* mensaje cuando no hay sillas */
+.cart__empty {
+    margin-bottom: 0;
+    padding: 0.9rem;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* lista de sillas retenidas */
+.cart__list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* cada silla del carrito */
+.cart__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(8, 12, 25, 0.35);
+}
+
+/* nombre y datos de la silla */
+.cart__item-info {
+    display: grid;
+    gap: 0.12rem;
+}
+
+.cart__seat-name {
+    font-weight: 700;
+}
+
+.cart__seat-meta {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* boton para liberar una silla */
+.cart__remove {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cart__remove:hover:not(:disabled) {
+    border-color: var(--error);
+    color: #ffc1ce;
+}
+
+.cart__remove:focus-visible {
+    outline: 3px solid rgba(255, 139, 112, 0.6);
+    outline-offset: 2px;
+}
+
+.cart__remove:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* fila del total a pagar */
+.cart__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.cart__total strong {
+    font-size: 1.35rem;
+}
+
+/* botones de confirmar y liberar */
+.cart__actions {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+}
+
+/* texto de ayuda del carrito */
+.cart__hint {
+    margin: 0.8rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}

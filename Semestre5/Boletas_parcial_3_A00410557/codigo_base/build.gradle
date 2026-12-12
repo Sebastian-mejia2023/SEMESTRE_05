@@ -1,0 +1,59 @@
+// configuracion general de Gradle para todo el proyecto
+plugins {
+    // plugin que compila los archivos .ice (se aplica solo en el modulo common)
+    id 'com.zeroc.gradle.ice-builder.slice' version '1.5.0' apply false
+}
+
+allprojects {
+    repositories {
+        // descarga las dependencias desde Maven Central
+        mavenCentral()
+    }
+}
+
+subprojects {
+    // todos los modulos son proyectos Java
+    apply plugin: 'java'
+
+    java {
+        // se compila con Java 17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    dependencies {
+        // libreria de ZeroC Ice para todos los modulos
+        implementation 'com.zeroc:ice:3.7.10'
+        // JUnit para las pruebas
+        testImplementation 'junit:junit:4.13.2'
+    }
+
+    test {
+        testLogging {
+            // muestra en consola las pruebas que pasan, fallan o se saltan
+            events "passed", "failed", "skipped"
+        }
+    }
+}
+
+// tarea para arrancar el servidor con ./gradlew runServer
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor ZeroC Ice de Reserva de Boletas (TCP 10000 + WebSocket 10002)'
+    // compila el modulo server antes de ejecutar
+    dependsOn ':server:classes'
+    classpath = project(':server').sourceSets.main.runtimeClasspath
+    mainClass = 'co.icesi.booking.server.BookingServerApp'
+    standardInput = System.in
+}
+
+// tarea para arrancar el cliente de consola con ./gradlew runClient
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente Java de prueba de Reserva de Boletas'
+    // compila el modulo client antes de ejecutar
+    dependsOn ':client:classes'
+    classpath = project(':client').sourceSets.main.runtimeClasspath
+    mainClass = 'co.icesi.booking.client.BookingClientApp'
+    standardInput = System.in
+}

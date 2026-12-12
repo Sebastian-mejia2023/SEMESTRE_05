@@ -1,0 +1,71 @@
+/* estilos del historial de reservas */
+
+/* encabezado del historial */
+.history__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+}
+
+.history__heading h2 {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+
+/* circulo con la cantidad de reservas */
+.history__count {
+    display: grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    background: rgba(255, 107, 74, 0.16);
+    color: var(--accent-strong);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* mensaje cuando no hay reservas */
+.history__empty {
+    margin-bottom: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* lista de reservas */
+.history__list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* cada reserva del historial */
+.history__item {
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(8, 12, 25, 0.35);
+}
+
+/* codigo de la reserva */
+.history__code {
+    display: inline-block;
+    margin-bottom: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+    background: rgba(61, 220, 151, 0.12);
+    color: var(--ok);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* sillas, total y fecha de la reserva */
+.history__meta {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}

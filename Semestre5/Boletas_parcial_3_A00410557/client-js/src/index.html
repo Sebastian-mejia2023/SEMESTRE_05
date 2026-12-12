@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Icesi Live Arena - Reserva de boletas con ZeroC Ice y WebSocket">
+    <title>Icesi Live Arena</title>
+</head>
+<body>
+    <a class="skip-link" href="#seat-map">Saltar al plano de sillas</a>
+
+    <div id="app">
+        <!-- Encabezado -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">IL</span>
+                <div>
+                    <h1 class="brand__title">Icesi Live Arena</h1>
+                    <p class="brand__subtitle">Reserva de boletas en tiempo real</p>
+                </div>
+            </div>
+            <p id="connection-status" class="status status--connecting" role="status" aria-live="polite">
+                Conectando...
+            </p>
+        </header>
+
+        <main class="app-main">
+            <!-- Información del evento -->
+            <section id="event-info" class="panel" aria-label="Información del evento"></section>
+
+            <!-- Panel de error de conexión -->
+            <section id="error-panel" class="panel panel--error" role="alert" hidden>
+                <h2>Sin conexión con el servidor</h2>
+                <p id="error-message">
+                    No se pudo establecer la conexión Ice. Verifica que el servidor esté activo.
+                </p>
+                <button id="retry-button" type="button" class="button button--primary">
+                    Reintentar conexión
+                </button>
+            </section>
+
+            <!-- Columnas principales: plano y barra lateral -->
+            <div class="app-columns">
+                <section id="seat-map" class="panel" aria-labelledby="seat-map-title"></section>
+
+                <aside class="app-sidebar" aria-label="Resumen de la reserva">
+                    <!-- Temporizador de retención -->
+                    <section id="timer" class="panel panel--compact" aria-label="Temporizador de retención">
+                        <h2>Tiempo de retención</h2>
+                        <p id="timer-label" class="timer__label">Sin retenciones activas</p>
+                        <p id="timer-clock" class="timer__clock" role="timer">—:—</p>
+                        <div class="timer__bar" aria-hidden="true">
+                            <span id="timer-fill" class="timer__fill"></span>
+                        </div>
+                        <p class="timer__hint">La silla se libera automáticamente cuando la cuenta llega a 0.</p>
+                    </section>
+
+                    <!-- Carrito de compras -->
+                    <section id="cart" class="panel panel--compact" aria-label="Carrito de sillas" aria-live="polite"></section>
+
+                    <!-- Historial de reservas -->
+                    <section id="booking-history" class="panel panel--compact" aria-label="Historial de reservas"></section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de confirmación de reserva (Checkout) -->
+    <div id="checkout-modal" class="modal-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+            <div class="modal__header">
+                <h2 id="checkout-title">Confirmar reserva</h2>
+                <button type="button" id="modal-close" class="modal__close" aria-label="Cerrar confirmación">×</button>
+            </div>
+
+            <!-- Formulario de compra -->
+            <div id="checkout-form-container">
+                <div class="checkout__summary">
+                    <span>Sillas</span>
+                    <strong id="modal-seats"></strong>
+                    <span id="modal-total" class="checkout__total"></span>
+                </div>
+                <form id="checkout-form" class="checkout__form">
+                    <label for="checkout-name">Nombre completo</label>
+                    <input id="checkout-name" name="name" type="text" autocomplete="name" required placeholder="Ej. Juan Pérez">
+                    <label for="checkout-email">Correo electrónico</label>
+                    <input id="checkout-email" name="email" type="email" autocomplete="email" required placeholder="ejemplo@correo.com">
+                    <p id="checkout-error" class="checkout__error" role="alert" hidden></p>
+                    <div class="checkout__actions">
+                        <button type="button" id="btn-cancel-checkout" class="button button--secondary">Volver al Plano</button>
+                        <button type="submit" id="btn-submit-checkout" class="button button--primary">Finalizar y Pagar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Comprobante de éxito -->
+            <div id="checkout-success" hidden>
+                <p id="success-message" class="checkout__success-message">¡Reserva confirmada con éxito!</p>
+                <p class="checkout__code-label">Código de reserva</p>
+                <code id="success-code" class="checkout__code"></code>
+                <div class="checkout__summary">
+                    <span>Sillas</span>
+                    <strong id="success-seats"></strong>
+                    <span id="success-total" class="checkout__total"></span>
+                </div>
+                <button type="button" id="btn-close-success" class="button button--primary">Volver al plano</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificaciones flotantes -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript>Esta aplicación necesita JavaScript habilitado.</noscript>
+</body>
+</html>

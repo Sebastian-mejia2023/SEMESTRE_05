@@ -1,0 +1,3 @@
+// nombre del proyecto y modulos que lo componen
+rootProject.name = 'seat-booking-ice'
+include 'common', 'server', 'client'

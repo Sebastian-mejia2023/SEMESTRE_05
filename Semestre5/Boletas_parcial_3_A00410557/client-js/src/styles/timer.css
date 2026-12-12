@@ -1,0 +1,59 @@
+/* estilos del temporizador de retencion */
+
+/* titulo del temporizador */
+#timer h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+}
+
+/* texto que dice cual silla expira */
+.timer__label {
+    margin-bottom: 0.3rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* reloj grande con la cuenta regresiva */
+.timer__clock {
+    margin-bottom: 0.65rem;
+    color: var(--warn);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+/* barra de fondo del tiempo */
+.timer__bar {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* relleno que va bajando con el tiempo */
+.timer__fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--ok), var(--warn));
+    transition: width 200ms linear;
+}
+
+/* texto de ayuda */
+.timer__hint {
+    margin: 0.65rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+/* cuando faltan pocos segundos el reloj se pone rojo */
+.timer--urgent .timer__clock {
+    color: var(--error);
+}
+
+.timer--urgent .timer__fill {
+    background: linear-gradient(90deg, var(--warn), var(--error));
+}

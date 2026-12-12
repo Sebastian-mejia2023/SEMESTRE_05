@@ -1,0 +1,133 @@
+GUION DE EVALUACION · RECOMENDADOR DE EVENTOS PARA PEEWAH
+
+Duracion objetivo: 8 a 10 minutos (3 min de explicacion + 4 o 5 min de demo + 2 min de cierre).
+Los cuatro criterios de la rubrica se cubren en este orden:
+1. Resuelve el problema de ingenieria.
+2. La app funciona.
+3. Specs y app coinciden.
+4. Dirigen y auditan al agente.
+
+Antes de empezar:
+- Tener la app corriendo en Chrome con una cuenta que ya tenga eventos e historial.
+- Tener abiertos en el editor: docs/prd.md, docs/requisitos.md, docs/specs/README.md, docs/impl_progress.md y docs/specs/reporte.md.
+- Tener a mano la lista de archivos de la app: lib/screens, lib/services, app/test.
+- Si EmailJS no esta configurado, decir que el envio requiere las llaves en env.json y mostrar el aviso de la app.
+
+INTRODUCCION (30 segundos)
+"Hola, somos el equipo del Recomendador de Eventos para Peewah. La app resuelve un problema concreto: un organizador que hace eventos recurrentes vuelve a armar cada edicion desde cero. Nosotros le mostramos una configuracion sugerida a partir de sus eventos anteriores y le permitimos aceptar, editar o rechazar cada bloque, y le sugerimos cuando abrir inscripciones y cuando enviar recordatorios. Hoy voy a mostrar como el proyecto cumple los cuatro criterios de evaluacion."
+
+
+CRITERIO 1 · RESUELVE EL PROBLEMA DE INGENIERIA (2 minutos)
+
+"El problema esta documentado en el PRD. Los organizadores de eventos recurrentes en Peewah reconstruyen manualmente el formulario de inscripcion, el cronograma, las tareas con responsables y el calendario de comunicacion. El historial de decisiones y la curva de inscripciones de ediciones pasadas se desaprovecha.
+
+La solucion de ingenieria tiene tres decisiones centrales:
+
+Primero, un flujo guiado de tres pasos: el administrador describe el evento (nombre, tipo, tamano, fecha y modalidad); recibe tres bloques sugeridos (formulario, cronograma y tareas); y recibe las fechas sugeridas para abrir inscripciones y enviar recordatorios. Cada bloque se acepta, se edita o se rechaza, y esa decision queda guardada.
+
+Segundo, las sugerencias no salen de la nada ni de datos escritos en el codigo. Salen de los eventos similares de la organizacion guardados en Supabase. Si no hay historial suficiente, se usa la configuracion tipica de la categoria. Esto esta en la invariante AD-05 de la spine y en los requisitos RF-06 a RF-12.
+
+Tercero, la arquitectura es ligera y coherente con el MVP: Flutter para movil, escritorio y web; Supabase para autenticacion, base de datos y fotos de perfil; y EmailJS para enviar recordatorios solo cuando el administrador lo pide. No tenemos backend propio ni enviamos correos automaticos, porque una app Flutter no se ejecuta sola. Esa decision esta documentada como AD-10 y como alcance diferido.
+
+El resultado esperado esta en los objetivos: configurar un evento en menos de 15 minutos (O-01), que el administrador acepte o edite al menos 2 de los 3 bloques en 7 de cada 10 eventos (O-02), y que reciba fechas sugeridas de inscripciones y recordatorios (O-03)."
+
+[Senalar en pantalla la lista de eventos y luego entrar al asistente.]
+
+
+CRITERIO 2 · LA APP FUNCIONA (4 o 5 minutos de demo)
+
+"Ahora hago el recorrido completo. La app esta implementada y las nueve funcionalidades del indice de specs estan marcadas como implementadas. La ultima corrida registrada tiene 72 pruebas automaticas pasando.
+
+Demo:
+
+1. Inicio de sesion y registro. Entro con una cuenta de una organizacion. La sesion queda guardada en el dispositivo. Tambien existe el registro de una organizacion nueva desde la app. (RF-01, RF-16)
+
+2. Lista de eventos anteriores. Se ven los eventos de la organizacion. De aqui sale el historial que usa el recomendador. (RF-02)
+
+3. Nuevo evento. Escribo el nombre, escojo el tipo, el tamano estimado, la fecha y la modalidad presencial, virtual o hibrida. (RF-03)
+
+4. Bloques sugeridos. La app muestra formulario, cronograma y tareas con responsables. Acepto un bloque, edito otro y rechazo un tercero. Muestro que cada decision se guarda. (RF-06 a RF-10, RF-15)
+
+5. Fechas sugeridas. La app muestra la fecha sugerida para abrir inscripciones y los recordatorios antes del evento. Acepto una fecha y edito otra. (RF-11 a RF-13)
+
+6. Confirmar y guardar. Reviso el resumen, completo lo que falte y confirmo. El evento queda guardado en Supabase en estado configurado. (RF-04)
+
+7. Consulta posterior. Abro el evento guardado y se ven la configuracion, las decisiones y las fechas recomendadas. (RF-05)
+
+8. Recordatorios. En un evento configurado entro a Recordatorios. El recordatorio aparece pendiente el dia programado y el administrador lo envia con el boton. El servicio reserva el envio, llama a EmailJS una vez por inscrito y guarda enviados y fallidos antes de mostrar el resultado. (RF-14)
+
+9. Foto de perfil. Desde Mi perfil cambio la foto: se elige de la galeria, se sube a Supabase Storage y se ve en la app. La base de datos guarda solo la ruta, no la imagen. (RF-17, AD-06)
+
+Cierro diciendo: la app no solo muestra pantallas; persiste contra Supabase, aisla los datos por organizacion, maneja carga, vacio, error y reintento, y funciona en anchos de 360 a 1920 pixeles."
+
+[Si no hay conexion o llaves de correo, mostrar el manejo de error y explicar que las pruebas automaticas cubren el flujo con servicios falsos.]
+
+
+CRITERIO 3 · SPECS Y APP COINCIDEN (1 minuto y medio)
+
+"Este criterio lo sostenemos con trazabilidad, no con una promesa. La cadena de documentos es: PRD, requisitos, spine, modelo, specs funcionales, specs tecnicas y tareas.
+
+Un ejemplo concreto: el requisito RF-06 pide sugerir el formulario a partir de eventos similares o de la categoria. Ese requisito esta ligado a la spec F-04, que tiene sus criterios de aceptacion en formato Dado / cuando / entonces. F-04 se convierte en la spec tecnica TS-04 y en tareas T-xx. En docs/impl_progress.md cada tarea dice que archivos toco y en que fecha, y solo se marca cuando pasa flutter analyze.
+
+Lo mismo ocurre con las nueve funcionalidades: F-01 a F-09 cubren los requisitos RF-01 a RF-17 y cada una apunta a su objetivo O-01, O-02 u O-03. El indice de specs marca 9 de 9 implementadas. El reporte de la critica registra 100 por ciento en completitud, trazabilidad y verificabilidad sobre el conjunto revisado, y deja las preguntas abiertas para que el equipo las responda.
+
+En el codigo se ve la misma estructura: cada spec tecnica corresponde a pantallas, componentes y servicios reales. Por ejemplo, F-04 esta en recommendation_screen.dart, edit_block_screen.dart y recommendations_service.dart; F-05 en temporality_screen.dart y suggested_dates_service.dart; F-06 en confirm_event_screen.dart; F-08 en reminders_screen.dart y reminders_service.dart. El modelo de docs/modelo.md coincide con las migraciones de Supabase, y la spine se respeta: solo lib/services habla con Supabase y con EmailJS, y ninguna pantalla tiene credenciales."
+
+[Mostrar docs/specs/README.md, docs/impl_progress.md y un archivo de spec.]
+
+
+CRITERIO 4 · DIRIGEN Y AUDITAN AL AGENTE (1 minuto y medio)
+
+"Aqui lo importante no es que el agente escriba codigo, sino que el equipo lo dirija y lo audite.
+
+Para dirigirlo usamos AGENTS.md y las skills. AGENTS.md define el contexto, la estructura, las reglas de base de datos y el orden de los documentos. Las skills nos obligan a pasar por cada etapa: sdd-prd para el PRD, sdd-requisitos para los RF y RNF, sdd-arquitectura para la spine, sdd-specs para las specs funcionales, sdd-tecnicas para las tecnicas y las tareas, y sdd-implementar para implementar de a una tarea. El agente no improvisa la arquitectura: lee la spine, el modelo, la spec y el estandar de codigo antes de tocar archivos.
+
+Para auditarlo usamos cuatro mecanismos:
+
+Primero, docs/impl_progress.md. Cada tarea tiene estado, archivos tocados, fecha y notas. Una tarea no se marca por intencion: se marca cuando pasa flutter analyze, y la prueba manual la hace el equipo.
+
+Segundo, la skill sdd-critica revisa el conjunto de specs sin cambiarlo y deja docs/specs/reporte.md con metricas, correcciones aplicadas y correcciones propuestas. Ese reporte ya detecto y corrigio contradicciones, por ejemplo la separacion entre F-07 y F-08 para que el envio de recordatorios quede solo en F-08, y la alineacion con AD-10 para no prometer reintentos automaticos.
+
+Tercero, el estandar de codigo. docs/standard_code.md fija carpetas, estado, navegacion, idioma del codigo y reglas de Supabase. Si una spec tecnica contradice ese estandar, gana el estandar.
+
+Cuarto, las reglas de base de datos de AGENTS.md: el modelo es la fuente de verdad, las migraciones no se editan despues de subidas y cada tabla lleva sus permisos. Asi el agente no puede cambiar el esquema en silencio ni romper la trazabilidad.
+
+En resumen: los documentos dirigen al agente y los reportes, el progreso y las pruebas lo auditan. El agente acelera la implementacion, pero el equipo conserva el control de las decisiones."
+
+
+CIERRE (30 segundos)
+
+"Con esto cubrimos los cuatro criterios: el problema de ingenieria esta resuelto con un flujo guiado y recomendaciones basadas en historial; la app funciona de punta a punta con Supabase, EmailJS y pruebas; las specs y la app coinciden por trazabilidad y por el reporte de la critica; y el agente esta dirigido por documentos y auditado con progreso, reportes, estandar de codigo y pruebas. Gracias. Quedamos atentos a preguntas."
+
+
+POSIBLES PREGUNTAS Y RESPUESTAS RAPIDAS
+
+1. "Por que no usan IA?"
+   "La entrega 2 pidio unificar sin IA. Las sugerencias salen del historial en Supabase o de la configuracion tipica de la categoria, que es mas verificable y no depende de un modelo externo."
+
+2. "Como garantizan que las sugerencias son de la organizacion?"
+   "La invariante AD-09 obliga a filtrar toda consulta por la organizacion del usuario con sesion. El recomendador solo usa eventos de esa organizacion o la configuracion tipica de la categoria."
+
+3. "Que pasa si no hay historial?"
+   "Se usa la configuracion tipica de la categoria. Ese es el flujo alterno de F-04 y F-05 y esta en RF-06 a RF-12."
+
+4. "Como prueban que funciona?"
+   "Con 72 pruebas automaticas registradas, flutter analyze en cada tarea y pruebas manuales del equipo. Las pruebas usan servicios falsos para no depender de la red."
+
+5. "Que falta?"
+   "La aprobacion formal de las specs, las preguntas abiertas del reporte y las migraciones pendientes de aplicar con supabase db push. El alcance diferido esta en la spine: envio automatico de correos, RLS avanzado y modelos estadisticos."
+
+
+EVIDENCIAS PARA MOSTRAR (si piden archivos)
+
+- docs/prd.md: problema, usuarios y objetivos O-01, O-02, O-03.
+- docs/requisitos.md: RF-01 a RF-17 y RNF-01 a RNF-05.
+- docs/architectural_spine.md: stack, diagrama e invariantes AD-01 a AD-10.
+- docs/modelo.md: tablas y relaciones.
+- docs/specs/README.md: 9 de 9 implementadas.
+- docs/specs/reporte.md: metricas y correcciones de la critica.
+- docs/impl_progress.md: 33 de 33 tareas con archivos y fechas.
+- docs/standard_code.md: reglas de codigo.
+- app/lib/services: auth_service, events_service, recommendations_service, suggested_dates_service, reminders_service, email_service, profile_service.
+- app/test: pruebas de eventos, recomendacion, fechas, confirmacion, recordatorios y perfil.
+- app/supabase/migrations: esquema inicial y almacenamiento de avatares.

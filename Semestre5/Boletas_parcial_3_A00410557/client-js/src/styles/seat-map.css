@@ -1,0 +1,254 @@
+/* estilos del plano de sillas */
+
+/* titulo del plano */
+.seat-map__heading h2 {
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+    letter-spacing: -0.02em;
+}
+
+/* texto de ayuda debajo del titulo */
+.seat-map__hint {
+    margin-bottom: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* franja que representa el escenario */
+.stage {
+    display: grid;
+    place-items: center;
+    min-height: 3.2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 139, 112, 0.45);
+    border-radius: 10px 10px 28px 28px;
+    background: linear-gradient(180deg, rgba(255, 107, 74, 0.32), rgba(255, 107, 74, 0.06));
+    color: #ffd9d0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+}
+
+/* lista de la leyenda de colores */
+.seat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* cada item de la leyenda */
+.seat-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* cuadrito de color de la leyenda */
+.seat-legend__swatch {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* color de silla disponible */
+.seat-legend__swatch--available {
+    background: #1b3a3a;
+    border-color: var(--ok);
+}
+
+/* color de silla seleccionada por mi */
+.seat-legend__swatch--mine {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.3);
+}
+
+/* color de silla bloqueada por otro */
+.seat-legend__swatch--blocked {
+    background: repeating-linear-gradient(
+        45deg,
+        #3b2335,
+        #3b2335 3px,
+        #56304a 3px,
+        #56304a 6px
+    );
+    border-color: #8f5577;
+}
+
+/* color de silla vendida */
+.seat-legend__swatch--booked {
+    background: #252b3d;
+    border-color: #59607a;
+}
+
+/* separacion entre zonas */
+.zone {
+    margin-bottom: 1.5rem;
+}
+
+.zone:last-child {
+    margin-bottom: 0;
+}
+
+/* nombre de la zona con su precio */
+.zone__title {
+    margin: 0 0 0.55rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* una fila de sillas */
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.4rem;
+}
+
+/* letra de la fila */
+.seat-row__label {
+    width: 1rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* sillas de la fila: 5, pasillo y 5 */
+.seat-row__seats {
+    display: grid;
+    grid-template-columns: repeat(5, 2rem) 0.8rem repeat(5, 2rem);
+    gap: 0.35rem;
+}
+
+/* espacio del pasillo */
+.seat-row__aisle {
+    width: 0.8rem;
+}
+
+/* boton base de una silla */
+.seat {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px 9px 5px 5px;
+    background: #1b3a3a;
+    color: #d9ffe9;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+/* efecto al pasar el mouse sobre una silla */
+.seat:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* borde de foco para teclado */
+.seat:focus-visible {
+    outline: 3px solid rgba(255, 139, 112, 0.75);
+    outline-offset: 2px;
+}
+
+/* silla disponible */
+.seat--available {
+    border-color: rgba(61, 220, 151, 0.6);
+}
+
+.seat--available:hover {
+    background: #24564d;
+}
+
+/* silla seleccionada por este cliente */
+.seat--mine {
+    border-color: var(--accent-strong);
+    background: linear-gradient(180deg, var(--accent-strong), #d7444f);
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.25);
+}
+
+/* silla bloqueada por otro cliente */
+.seat--blocked {
+    border-color: #8f5577;
+    background: repeating-linear-gradient(
+        45deg,
+        #3b2335,
+        #3b2335 3px,
+        #56304a 3px,
+        #56304a 6px
+    );
+    color: #d7a9c2;
+    cursor: not-allowed;
+}
+
+/* silla vendida */
+.seat--booked {
+    border-color: #59607a;
+    background: #252b3d;
+    color: #8b93ad;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* las sillas deshabilitadas mantienen su color */
+.seat:disabled {
+    opacity: 1;
+}
+
+/* silla con una operacion en curso */
+.seat--pending {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+/* mensaje mientras cargan las sillas */
+.seat-map__empty {
+    margin: 0;
+    padding: 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+}
+
+/* cuando no hay conexion las sillas disponibles se ven apagadas */
+.seat-map--offline .seat--available {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* en pantallas pequenas las sillas se hacen mas chiquitas */
+@media (max-width: 720px) {
+    .seat-row__seats {
+        grid-template-columns: repeat(5, 1.7rem) 0.55rem repeat(5, 1.7rem);
+        gap: 0.25rem;
+    }
+
+    .seat-row__aisle {
+        width: 0.55rem;
+    }
+
+    .seat {
+        width: 1.7rem;
+        height: 1.7rem;
+        border-radius: 8px 8px 4px 4px;
+        font-size: 0.62rem;
+    }
+
+    .seat-row {
+        gap: 0.35rem;
+    }
+}

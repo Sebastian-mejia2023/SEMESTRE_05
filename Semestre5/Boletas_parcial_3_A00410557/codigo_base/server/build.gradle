@@ -1,0 +1,15 @@
+// configuracion del modulo del servidor
+plugins {
+    // permite ejecutar la aplicacion con Gradle
+    id 'application'
+}
+
+dependencies {
+    // usa el modulo common donde estan las clases generadas del .ice
+    implementation project(':common')
+}
+
+application {
+    // clase que se ejecuta al arrancar el servidor
+    mainClass = 'co.icesi.booking.server.BookingServerApp'
+}

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Diagramas_mer_relacional">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/model/Diagramas_mer_relacional.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

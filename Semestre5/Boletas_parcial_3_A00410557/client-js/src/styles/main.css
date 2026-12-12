@@ -1,0 +1,334 @@
+/* estilos generales de toda la aplicacion */
+
+/* variables de color y medidas que se usan en el resto de archivos */
+:root {
+    color-scheme: dark;
+    --bg: #0b1020; /* fondo principal */
+    --bg-elevated: #151c33; /* fondo de tarjetas elevadas */
+    --bg-muted: #1b2440; /* fondo suave */
+    --border: #2b3659; /* color de bordes */
+    --text: #f2f5ff; /* color del texto */
+    --text-muted: #aab4d4; /* color del texto secundario */
+    --accent: #ff6b4a; /* color principal de la marca */
+    --accent-strong: #ff8b70; /* variante clara del color principal */
+    --ok: #3ddc97; /* color de exito */
+    --warn: #ffc857; /* color de advertencia */
+    --error: #ff5c7a; /* color de error */
+    --radius: 16px; /* borde redondeado general */
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35); /* sombra de los paneles */
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* el tamano de caja incluye bordes y padding */
+* {
+    box-sizing: border-box;
+}
+
+/* la pagina ocupa al menos toda la altura */
+html,
+body {
+    min-height: 100%;
+}
+
+/* fondo oscuro con brillos de color */
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(255, 107, 74, 0.18), transparent 32rem),
+        radial-gradient(circle at 85% 15%, rgba(61, 220, 151, 0.12), transparent 28rem),
+        var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* quita el margen superior de los titulos y parrafos */
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+/* cualquier elemento con atributo hidden se oculta */
+[hidden] {
+    display: none !important;
+}
+
+/* enlace de accesibilidad que aparece al navegar con teclado */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* el enlace se muestra cuando recibe el foco */
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* contenedor principal centrado con ancho maximo */
+#app {
+    width: min(1240px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+/* encabezado con la marca y el estado de conexion */
+.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+/* grupo de la marca */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+/* cuadro con las iniciales de la marca */
+.brand__mark {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), #c73565);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    box-shadow: var(--shadow);
+}
+
+/* titulo principal de la app */
+.brand__title {
+    margin-bottom: 0.1rem;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    letter-spacing: -0.03em;
+}
+
+/* subtitulo de la app */
+.brand__subtitle {
+    margin-bottom: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* pildora del estado de conexion */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* punto de color que acompana el estado (amarillo por defecto) */
+.status::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--warn);
+    box-shadow: 0 0 0 0.25rem rgba(255, 200, 87, 0.16);
+}
+
+/* estado conectado en verde */
+.status--online {
+    color: var(--ok);
+}
+
+.status--online::before {
+    background: var(--ok);
+    box-shadow: 0 0 0 0.25rem rgba(61, 220, 151, 0.16);
+}
+
+/* estado desconectado en rojo */
+.status--offline {
+    color: var(--error);
+}
+
+.status--offline::before {
+    background: var(--error);
+    box-shadow: 0 0 0 0.25rem rgba(255, 92, 122, 0.16);
+}
+
+/* contenido principal en una sola columna */
+.app-main {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* dos columnas: plano de sillas y barra lateral */
+.app-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+/* barra lateral que se queda fija al hacer scroll */
+.app-sidebar {
+    display: grid;
+    gap: 1.25rem;
+    position: sticky;
+    top: 1rem;
+}
+
+/* tarjeta base de cada seccion */
+.panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(21, 28, 51, 0.96), rgba(15, 21, 39, 0.96));
+    box-shadow: var(--shadow);
+}
+
+/* version compacta para la barra lateral */
+.panel--compact {
+    padding: 1.1rem;
+    box-shadow: none;
+}
+
+/* titulos dentro de los paneles */
+.panel h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    letter-spacing: -0.02em;
+}
+
+/* texto pequeno en mayuscula arriba de los titulos */
+.panel__eyebrow {
+    margin-bottom: 0.4rem;
+    color: var(--accent-strong);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* panel rojo que aparece cuando no hay conexion */
+.panel--error {
+    border-color: rgba(255, 92, 122, 0.55);
+    background: linear-gradient(180deg, rgba(80, 25, 45, 0.92), rgba(42, 18, 33, 0.96));
+}
+
+.panel--error h2 {
+    color: #ffd1db;
+}
+
+#error-message {
+    color: #ffd1db;
+}
+
+/* boton base de la aplicacion */
+.button {
+    padding: 0.72rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #d7444f);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease, filter 120ms ease;
+}
+
+/* el boton se ilumina al pasar el mouse */
+.button:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+/* pequeno efecto al hacer clic */
+.button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* borde de foco para navegacion con teclado */
+.button:focus-visible {
+    outline: 3px solid rgba(255, 139, 112, 0.6);
+    outline-offset: 2px;
+}
+
+/* boton principal */
+.button--primary {
+    background: linear-gradient(135deg, var(--accent), #d7444f);
+    color: #fff;
+}
+
+/* boton secundario con borde y fondo transparente */
+.button--secondary {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.button--secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* boton deshabilitado */
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* fuente monoespaciada para codigos */
+code {
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+/* en pantallas medianas la barra lateral pasa abajo en dos columnas */
+@media (max-width: 960px) {
+    .app-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .app-sidebar {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app-sidebar > :nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* en celulares todo queda en una sola columna */
+@media (max-width: 640px) {
+    #app {
+        width: min(100% - 1.25rem, 1240px);
+        padding-top: 1.25rem;
+    }
+
+    .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .app-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .app-sidebar > :nth-child(3) {
+        grid-column: auto;
+    }
+}

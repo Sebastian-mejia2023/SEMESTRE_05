@@ -1,0 +1,65 @@
+// configuracion del modulo common: aqui se compila el contrato .ice
+plugins {
+    // libreria Java reutilizable por los otros modulos
+    id 'java-library'
+    // plugin que genera las clases Java a partir del .ice
+    id 'com.zeroc.gradle.ice-builder.slice'
+}
+
+// busca la instalacion de ZeroC Ice en el sistema
+def findIceHome() {
+    def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+    def compiler = isWindows ? 'slice2java.exe' : 'slice2java'
+    def candidates = []
+
+    // primero la variable de entorno ICE_HOME
+    if (System.getenv('ICE_HOME')) {
+        candidates << System.getenv('ICE_HOME')
+    }
+
+    // luego deduce la ruta desde el PATH
+    (System.getenv('PATH') ?: '').split(File.pathSeparator).each { entry ->
+        def dir = new File(entry)
+        if (dir.name == 'bin' && dir.parentFile) {
+            candidates << dir.parentFile.absolutePath
+        }
+    }
+
+    // y despues prueba rutas comunes
+    def userHome = System.getProperty('user.home')
+    if (userHome) {
+        candidates << "${userHome}/.local/opt/zeroc-ice/usr"
+        candidates << "${userHome}/zeroc-ice/usr"
+    }
+
+    candidates.addAll(['/usr', '/usr/local', '/opt/zeroc-ice', '/opt/zeroc-ice/usr'])
+
+    // devuelve la primera ruta que tenga el compilador y las definiciones .ice
+    return candidates.find { candidate ->
+        def home = new File(candidate)
+        def hasCompiler = new File(home, "bin/${compiler}").exists()
+        def hasSlice = ['slice', 'share/slice', 'share/ice/slice'].any { new File(home, it).exists() }
+        return hasCompiler && hasSlice
+    }
+}
+
+slice {
+    java {
+        // carpeta donde esta el archivo BookingService.ice
+        srcDir = 'src/main/slice'
+    }
+
+    // si se encontro Ice se le dice al plugin donde esta
+    def detectedIceHome = findIceHome()
+    if (detectedIceHome) {
+        iceHome = detectedIceHome
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'build/generated-src'
+        }
+    }
+}

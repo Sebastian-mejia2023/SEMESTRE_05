@@ -1,0 +1,69 @@
+/* estilos del panel de informacion del evento */
+
+/* texto mientras carga el evento */
+.event-info__loading {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* nombre del evento */
+.event-info__title {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: -0.03em;
+}
+
+/* fecha, lugar y precios */
+.event-info__meta {
+    margin-bottom: 1.35rem;
+    color: var(--text-muted);
+}
+
+/* cuadricula de estadisticas */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.8rem;
+    margin: 0;
+}
+
+/* tarjeta de cada estadistica */
+.stats__item {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(8, 12, 25, 0.35);
+}
+
+/* nombre de la estadistica */
+.stats__label {
+    margin: 0 0 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* numero de la estadistica */
+.stats__value {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* disponible en verde */
+.stats__value--available {
+    color: var(--ok);
+}
+
+/* retenidas en amarillo */
+.stats__value--locked {
+    color: var(--warn);
+}
+
+/* ocupadas en naranja */
+.stats__value--booked {
+    color: var(--accent-strong);
+}
