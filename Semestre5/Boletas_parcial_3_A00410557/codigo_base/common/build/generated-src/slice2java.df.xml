@@ -1,0 +1,27 @@
+<state>
+  <timestamp value='1795705807828' />
+  <sourceSet name='default'>
+    <source name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/src/main/slice/BookingService.ice'>
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/SeatZone.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/SeatState.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/Seat.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/EventInfo.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingRecord.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/LockResult.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingResult.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingException.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/SeatNotFoundException.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/SeatNotAvailableException.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/LockExpiredException.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/InvalidBookingException.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingService.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/SeatListHelper.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingListHelper.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/LockResultListHelper.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/BookingServicePrx.java' />
+      <file name='/home/mejia/Documentos/Boletas_parcial_3_A00410557/codigo_base/common/build/generated-src/BookingApp/_BookingServicePrxI.java' />
+    </source>
+    <arg value='/usr/bin/slice2java' />
+    <arg value='-I/usr/share/ice/slice' />
+  </sourceSet>
+</state>

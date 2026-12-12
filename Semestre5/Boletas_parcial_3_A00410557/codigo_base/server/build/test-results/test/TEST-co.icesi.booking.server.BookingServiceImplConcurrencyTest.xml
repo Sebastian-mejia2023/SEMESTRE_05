@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="co.icesi.booking.server.BookingServiceImplConcurrencyTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-25T20:32:26" hostname="AirFryer" time="1.319">
+  <properties/>
+  <testcase name="readingSeatsWhileResettingDoesNotThrowConcurrentModification" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.909"/>
+  <testcase name="onlyOneThreadLocksTheSameSeat" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.101"/>
+  <testcase name="confirmBookingRejectsAnAvailableSeat" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.064"/>
+  <testcase name="confirmBookingRejectsDuplicateSeatIds" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.038"/>
+  <testcase name="getAllSeatsReturnsDefensiveCopies" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.007"/>
+  <testcase name="confirmBookingRejectsAnInvalidEmail" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.035"/>
+  <testcase name="getEventInfoReturnsADefensiveCopy" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.004"/>
+  <testcase name="onlyTheLockOwnerCanConfirmTheBooking" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.049"/>
+  <testcase name="bookingCodeUsesSixCharactersAndIsUnique" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.057"/>
+  <testcase name="getMyBookingsReturnsDefensiveCopies" classname="co.icesi.booking.server.BookingServiceImplConcurrencyTest" time="0.031"/>
+  <system-out><![CDATA[[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[RESET] Inventario y reservas reiniciadas a estado de fábrica.
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla A-1 bloqueada exitosamente para cliente: THREAD-0 (expira en 90s)
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla A-2 bloqueada exitosamente para cliente: CLIENT-1 (expira en 90s)
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla A-4 bloqueada exitosamente para cliente: CLIENT-1 (expira en 90s)
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla B-1 bloqueada exitosamente para cliente: OWNER (expira en 90s)
+[BOOKING-CONFIRMED] Código: RES-30C323 | Cliente: Ana Perez (OWNER) | 1 sillas | Total: $120.000 COP
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla A-5 bloqueada exitosamente para cliente: CLIENT-1 (expira en 90s)
+[BOOKING-CONFIRMED] Código: RES-5F9DF0 | Cliente: Ana Perez (CLIENT-1) | 1 sillas | Total: $120.000 COP
+[LOCK-OK] Silla A-6 bloqueada exitosamente para cliente: CLIENT-2 (expira en 90s)
+[BOOKING-CONFIRMED] Código: RES-67F619 | Cliente: Luis Gomez (CLIENT-2) | 1 sillas | Total: $120.000 COP
+[INFO] Inventario inicializado con 90 sillas en 3 zonas (VIP, Platea, General).
+[LOCK-OK] Silla A-3 bloqueada exitosamente para cliente: CLIENT-1 (expira en 90s)
+[BOOKING-CONFIRMED] Código: RES-7EC08D | Cliente: Ana Perez (CLIENT-1) | 1 sillas | Total: $120.000 COP
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
